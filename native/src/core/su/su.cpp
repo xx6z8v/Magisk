@@ -39,8 +39,8 @@ int quit_signals[] = { SIGALRM, SIGABRT, SIGHUP, SIGPIPE, SIGQUIT, SIGTERM, SIGI
     FILE *stream = (status == EXIT_SUCCESS) ? stdout : stderr;
 
     fprintf(stream,
-    "MagiskSU\n\n"
-    "Usage: su [options] [--] [user [argument...]]\n\n"
+    "MagiskSUU\n\n"
+    "Usage: suu [options] [--] [user [argument...]]\n\n"
     "Options:\n"
     "  -s, --shell SHELL             Use SHELL instead of the default " DEFAULT_SHELL "\n"
     "  -i, --interactive             Force pseudo-terminal allocation when using -c\n"
@@ -139,7 +139,7 @@ int su_client_main(int argc, char *argv[]) {
                 printf("%d\n", MAGISK_VER_CODE);
                 exit(EXIT_SUCCESS);
             case 'v':
-                printf("%s\n", MAGISK_VERSION ":MAGISKSU");
+                printf("%s\n", MAGISK_VERSION ":MAGISKSUU");
                 exit(EXIT_SUCCESS);
             case 'Z':
                 req.context = optarg;

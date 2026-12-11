@@ -1,0 +1,21 @@
+name: Build Magisk suu v31.1
+on:
+  workflow_dispatch:
+  push:
+    branches: [ suu-v31.1 ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Setup NDK
+        run: python3 build.py ndk
+      - name: Build release
+        run: python3 build.py -r all
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: magisk-suu-v31.1-full
+          path: out/*.apk
