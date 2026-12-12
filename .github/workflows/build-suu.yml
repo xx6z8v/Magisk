@@ -2,7 +2,7 @@ name: Build Magisk suu v31.1
 on:
   workflow_dispatch:
   push:
-    branches: [ suu-v31.1 ]
+    branches: [ suu-v31.1, suu-dual ]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,5 +17,5 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: magisk-suu-v31.1-full
+          name: magisk-suu-dual
           path: out/*.apk
